@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Abdallah Number | المربع السحري</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none; /* منع تحديد النص عند النقر المتكرر */
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0b2b26 0%, #1a3f3a 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', 'Tahoma', 'Cairo', 'Amiri', system-ui, sans-serif;
+      padding: 1.5rem;
+      margin: 0;
+      position: relative;
+    }
+
+    /* خلفية زخرفية بسيطة */
+    body::before {
+      content: "⭐";
+      font-size: 18vw;
+      position: absolute;
+      bottom: 5%;
+      left: 3%;
+      opacity: 0.08;
+      color: #f9c35c;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "✨";
+      font-size: 15vw;
+      position: absolute;
+      top: 5%;
+      right: 5%;
+      opacity: 0.08;
+      pointer-events: none;
+      color: #ffdf91;
+    }
+
+    /* البطاقة الرئيسية */
+    .abdall-card {
+      background: rgba(255, 250, 240, 0.96);
+      backdrop-filter: blur(2px);
+      border-radius: 70px 50px 70px 50px;
+      box-shadow: 0 35px 50px rgba(0, 0, 0, 0.4), inset 0 1px 3px rgba(255, 245, 200, 0.8);
+      padding: 2rem 2rem 2.2rem;
+      max-width: 550px;
+      width: 100%;
+      text-align: center;
+      transition: all 0.2s ease;
+      border: 1px solid #f7e5b5;
+    }
+
+    /* الأيقونة العلوية */
+    .top-icon {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 8px;
+      color: #c27e3a;
+      text-shadow: 0 2px 4px #ffdd99;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #b86b2c, #e09d42);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: #7a4c2a;
+      font-weight: 500;
+      background: #fff0db;
+      display: inline-block;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      margin-bottom: 1.8rem;
+      box-shadow: inset 0 0 2px #c9975a, 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    /* المربع الذي سيتم الضغط عليه */
+    .magic-square {
+      background: #2c241a;
+      width: 250px;
+      height: 250px;
+      margin: 0.8rem auto;
+      border-radius: 55px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 22px 28px -10px black, inset 0 1px 4px rgba(255, 215, 120, 0.6);
+      border: 3px solid #efcd82;
+      background-image: radial-gradient(circle at 30% 35%, rgba(255, 200, 70, 0.15) 2%, transparent 2.5%);
+      background-size: 26px 26px;
+      position: relative;
+    }
+
+    /* تأثير الضغط (click) */
+    .magic-square:active {
+      transform: scale(0.95);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+      transition: 0.05s linear;
+    }
+
+    /* النص الموجود داخل المربع (تحفيزي) */
+    .square-label {
+      font-size: 1.9rem;
+      font-weight: bold;
+      color: #ffecb3;
+      text-shadow: 0 2px 6px #00000066;
+      background: #4f3820aa;
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      backdrop-filter: blur(3px);
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+
+    .square-icon {
+      font-size: 2.4rem;
+      margin-top: 14px;
+      filter: drop-shadow(0 2px 4px gold);
+    }
+
+    /* منطقة العرض الخاصة بعبارة "abdallah number 1" */
+    .result-area {
+      margin: 28px 12px 12px;
+      background: #fef5e9;
+      border-radius: 60px;
+      padding: 0.9rem 1rem;
+      transition: all 0.25s ease;
+      border: 1px solid #e9bf7a;
+      box-shadow: inset 0 1px 5px rgba(97, 57, 21, 0.1), 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .result-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 600;
+      color: #b96228;
+      background: #ffefdb;
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+    }
+
+    /* النص الأساسي للعبارة */
+    .abdallah-phrase {
+      font-size: 2.8rem;
+      font-weight: 800;
+      font-family: 'Segoe UI', 'Cairo', monospace;
+      background: linear-gradient(145deg, #d98c2b, #b55414);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin: 0.5rem 0 0.3rem;
+      word-break: break-word;
+      letter-spacing: 1px;
+      transition: 0.2s;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    /* الرسالة التحتية */
+    .click-hint {
+      font-size: 0.8rem;
+      color: #a56b38;
+      background: #fff3e6;
+      width: fit-content;
+      margin: 0.4rem auto 0;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+    }
+
+    /* زر إعادة ضبط (مسح) اختياري */
+    .reset-area {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .reset-btn {
+      background: #e9cf9b;
+      border: none;
+      padding: 0.3rem 1.4rem;
+      border-radius: 40px;
+      font-weight: bold;
+      color: #412e1a;
+      font-size: 0.75rem;
+      transition: 0.1s linear;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      font-family: inherit;
+    }
+
+    .reset-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* تنسيق للجوال */
+    @media (max-width: 500px) {
+      .abdall-card {
+        padding: 1.4rem 1rem 1.6rem;
+      }
+      .magic-square {
+        width: 190px;
+        height: 190px;
+      }
+      .square-label {
+        font-size: 1.4rem;
+      }
+      .square-icon {
+        font-size: 1.8rem;
+      }
+      .abdallah-phrase {
+        font-size: 2rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* حركة خفيفة عند ظهور النص */
+    @keyframes gentlePop {
+      0% { opacity: 0.6; transform: scale(0.96); letter-spacing: 0px; }
+      100% { opacity: 1; transform: scale(1); letter-spacing: 1px; }
+    }
+
+    .pop-effect {
+      animation: gentlePop 0.25s ease-out forwards;
+    }
+
+    /* تحسين إمكانية الوصول */
+    .magic-square:focus-visible {
+      outline: 3px solid #f5bc70;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="abdall-card">
+  <div class="top-icon">🔷 🔶 🔷</div>
+  <h1>✨ Abdallah Number ✨</h1>
+  <div class="subtitle">اِضغط على المربع لظهور العبارة</div>
+
+  <!-- المربع الذي عند الضغط عليه تظهر عبارة "abdallah number 1" -->
+  <div class="magic-square" id="magicSquare" tabindex="0" role="button" aria-label="اضغط على المربع لظهور Abdallah Number 1">
+    <div class="square-label">⚡ اضغط ⚡</div>
+    <div class="square-icon">🔲</div>
+  </div>
+
+  <!-- المنطقة التي تظهر فيها العبارة -->
+  <div class="result-area" id="resultArea">
+    <span class="result-label">✨ النتيجة ✨</span>
+    <div class="abdallah-phrase" id="abdallahDisplay">
+      ---
+    </div>
+    <div class="click-hint" id="hintMessage">
+      🔹 انتظر ضغطة المربع 🔹
+    </div>
+  </div>
+
+  <div class="reset-area">
+    <button class="reset-btn" id="resetBtn">🗑️ مسح / إعادة تعيين</button>
+  </div>
+</div>
+
+<script>
+  // الحصول على العناصر المهمة
+  const square = document.getElementById('magicSquare');
+  const abdallahDisplay = document.getElementById('abdallahDisplay');
+  const hintMessage = document.getElementById('hintMessage');
+  const resetBtn = document.getElementById('resetBtn');
+
+  // العبارة الثابتة التي نريد إظهارها عند النقر على المربع: "abdallah number 1"
+  const TARGET_PHRASE = "abdallah number 1";
+  // يمكن أيضاً إظهارها بحروف كبيرة أو صغيرة، لكننا سنعرضها كما هي بالضبط (الحروف الإنجليزية)
+  // لكن لضمان readability سنعرضها بشكل جميل: "abdallah number 1"
+  
+  // متغير لتتبع ما إذا كانت العبارة ظاهرة حاليًا (للتحكم في رسالة المسح)
+  let isPhraseVisible = false;
+
+  // وظيفة عرض العبارة مع تأثير حركي
+  function showAbdallahNumber() {
+    // تحديث المحتوى النصي
+    abdallahDisplay.textContent = TARGET_PHRASE;
+    // إضافة كلاس التأثير الحيوي
+    abdallahDisplay.classList.remove('pop-effect');
+    // إعادة تشغيل الأنيميشن
+    void abdallahDisplay.offsetWidth; // trick لإعادة تشغيل الأنيميشن
+    abdallahDisplay.classList.add('pop-effect');
+    
+    // تغيير رسالة التلميح السفلي لتأكيد الظهور
+    hintMessage.textContent = "✅ تم ظهور العبارة بنجاح! ✅";
+    hintMessage.style.color = "#2d6a4f";
+    hintMessage.style.fontWeight = "500";
+    
+    // إضافة تأثير بسيط على المربع لإشعار إضافي
+    square.style.transform = "scale(0.97)";
+    setTimeout(() => {
+      square.style.transform = "scale(1)";
+    }, 120);
+    
+    isPhraseVisible = true;
+    
+    // (اختياري) إذا كان الجهاز يدعم الاهتزاز، نضيف اهتزاز خفيف للمس體驗
+    if (window.navigator && window.navigator.vibrate) {
+      window.navigator.vibrate(30);
+    }
+  }
+  
+  // وظيفة مسح / إعادة تعيين: إخفاء العبارة وإعادة النص إلى الوضع الافتراضي
+  function resetDisplay() {
+    abdallahDisplay.textContent = "---";
+    // إزالة كلاس التأثير إذا كان موجوداً
+    abdallahDisplay.classList.remove('pop-effect');
+    // إعادة التلميح إلى الوضع الأصلي
+    hintMessage.textContent = "🔹 اضغط على المربع لإظهار العبارة 🔹";
+    hintMessage.style.color = "#a56b38";
+    hintMessage.style.fontWeight = "normal";
+    isPhraseVisible = false;
+    
+    // تأثير بسيط على الزر أو المربع لإحساس بالرد
+    if (resetBtn) {
+      resetBtn.style.transform = "scale(0.96)";
+      setTimeout(() => {
+        resetBtn.style.transform = "scale(1)";
+      }, 100);
+    }
+  }
+  
+  // ربط حدث الضغط على المربع (click أو touch)
+  square.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showAbdallahNumber();
+  });
+  
+  // دعم لوحة المفاتيح (مفتاح Enter أو Space) لتجربة أفضل
+  square.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      showAbdallahNumber();
+    }
+  });
+  
+  // ربط زر المسح
+  resetBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    resetDisplay();
+  });
+  
+  // تحسين إضافي: إذا أراد المستخدم مسح النص عن طريق الضغط على المربع مرة أخرى
+  // لكن المتطلب الأساسي هو ظهور العبارة عند كل ضغطة، وليس التبديل.
+  // وبناء على المطلوب: "لما تدوس عليه يظهر عباره abdallah number 1"
+  // لذلك في كل ضغطة تظهر العبارة حتى لو كانت ظاهرة مسبقًا، لا مشكلة.
+  // لكن يمكننا ضمان أن كل نقرة تعيد عرض العبارة (حتى لو كانت موجودة) لزيادة التفاعل.
+  // سنقوم بتعديل بسيط: عند كل نقرة سيتم عرض العبارة مرة أخرى (مع إعادة التأثير).
+  // (ملاحظة: أعلاه showAbdallahNumber تقوم بتعيين النص نفسه مرة أخرى وتشغيل التأثير،
+  // حتى لو كان النص نفسه "abdallah number 1" سيبقى كما هو لكنه يعيد التأثير البصري.)
+  
+  // نضيف أيضاً أنه إذا كان المستخدم يريد مسح النص، يستخدم زر المسح، أو يمكن مسحه بنقرة مزدوجة؟ 
+  // لكن الأفضل ابقاءه كما هو حسب الطلب. زر المسح تم إضافته لتحسين التجربة.
+  
+  // للتوثيق: المربع الأساسي يقوم بإظهار العبارة عند النقر.
+  // سيتم أيضاً إظهار العبارة بشكل بارز وجميل.
+  
+  // تأكد من أن العبارة لم تظهر بشكل افتراضي عند تحميل الصفحة.
+  // سيتم تعيينها إلى "---" في البداية.
+  resetDisplay(); // تهيئة أولية: --- و رسالة ترحيبية
+  
+  // إضافة تأثيرات إضافية للمربع أثناء hover (للكمبيوتر)
+  square.addEventListener('mouseenter', () => {
+    if (!isPhraseVisible) {
+      // مجرد تأثير حركة بسيط بدون تغيير العبارة
+      square.style.transition = "transform 0.15s";
+      square.style.transform = "scale(1.01)";
+    }
+  });
+  square.addEventListener('mouseleave', () => {
+    square.style.transform = "scale(1)";
+  });
+  
+  // إضافة رسالة توضيحية في وحدة التحكم (للمطور) اختياري
+  console.log("المربع جاهز - عند الضغط يظهر 'abdallah number 1'");
+</script>
+</body>
+</html>
